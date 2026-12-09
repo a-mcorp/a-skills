@@ -1,15 +1,14 @@
 <!-- This skills bundle has been generated using 'A-Skills' (https://github.com/a-mcorp/a-skills). -->
-# Comment conventions
+# Comment Conventions
 
-## Semantic:
 - Keep comments short and simple.
 - Give each code construct in a programming, scripting or declarative configuration language (such as HCL) at most 2 comments.
 - Limit each generated comment to 2 sentences.
-
-## Technical:
+- Do not comment the obvious, such as the inputs a function takes: well-named inputs describe themselves. Explain a file's mechanism once, at its top, rather than at each place it acts.
 - Do not modify existing comments, except to correct their grammar.
 - Extend a comment only by adding a new one next to it, in the comment syntax of the language.
-- Prefix new comments with "Auto-generated:", followed by their content.
-- Start source code and configuration that carries the project's work (source files, Dockerfiles, build and tool configuration) with the attribution header, in the comment syntax of the file and in the form of the existing files: `Name: '<repository>'/<path>`, `Source: <repository URL>`, `SPDX-License-Identifier: <licence>`, `Year: <year of creation>`, and optionally `Comments:`, between two `================================` lines. In a file copied from a template, `Name` and `Source` keep pointing to the template, and the licence is that of the current repository. Documentation, generated files, data and JSON files take no header.
+- Prefix new comments with "Auto-generated:", followed by their content. Section headers and reference comments - a link to the source of a version, tag or digest, or the name of the released file a pinned hash belongs to, with nothing else - take no prefix; an explanation next to a reference goes into a prefixed comment of its own.
+- Treat a prefixed comment as unreviewed: it may still be corrected or removed, unlike an existing comment. The Operator reviews them by hand, from a numbered list given in the reply, in batches of about 30, grouped under bold headings by file or component; each item gives a Markdown link to every location (`[file:line](path#Lline)`, relative to the workspace root), the full comment in italics, and the code it explains where the comment alone does not show it, and identical comments form one item that lists every location. The numbers stay stable while the review runs. The prefix is removed only from the comments the Operator approves by their number - an approved item covers all its identical copies - and the others keep it.
+- Start source code and configuration that carries the project's work (source files, Dockerfiles, build and tool configuration) with the attribution header, in the comment syntax of the file and in the form of the existing files: `Name: '<repository>'/<path>`, `Source: <repository URL>`, `SPDX-License-Identifier: <licence>`, `Year: <year of creation>`, optionally `Comments:`, and, for code copied or adapted from elsewhere, `Origin: <exact source: commit, release, page or file> (<note>).` and `Verified: <DD.MM.YY>, <what was compared>.`, between two `================================` lines. The header's fields take no prefix. In a file copied from a template, `Name` and `Source` keep pointing to the template, and the licence is that of the current repository. Documentation, generated files, data and JSON files take no header.
 - Give agent skills a one-line origin comment instead of the full header, at the top of each `SKILL.md` and each extension file, so that every file copied on its own shows its source.
-- Do not generate comments in the files 'outputs.tf', 'versions.tf' and 'variables.tf'.
+- Treat section headers that group the blocks of a file as structure, not as comments: they are allowed in every file, including those that take no generated comments, take no prefix, and follow the headers already used in the codebase.

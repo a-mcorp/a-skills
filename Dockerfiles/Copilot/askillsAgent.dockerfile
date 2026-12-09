@@ -75,7 +75,8 @@ RUN dnf -y install code \
 RUN curl -fsSL "$URL_COPILOT_CLI" | PREFIX=/usr/local bash
 
 # Install and set Firefox as the default
-RUN dnf install -y firefox xdg-utils && \
+# Noto Serif: without a serif font, Firefox falls back to a symbol font and shows Latin text as Greek letters.
+RUN dnf install -y firefox xdg-utils google-noto-serif-vf-fonts && \
     dnf clean all
 
 # Writing custom desktop entry handler for opening links with Firefox
@@ -103,6 +104,10 @@ ENV BROWSER=firefox \
     MOZ_DISABLE_SOCKET_PROCESS_SANDBOX=1 \
     MOZ_DISABLE_UTILITY_SANDBOX=1 \
     MOZ_DISABLE_GMP_SANDBOX=1
+
+# Firefox's Wayland window-session restore crashes it at startup and when clearing history ("Name of toplevel is already in use").
+RUN printf '%s\n' 'pref("widget.wayland.session-management.enabled", false);' \
+    > /usr/lib64/firefox/browser/defaults/preferences/askillsagent-prefs.js
 
 # Set dark mode for everything in the container
 ENV GTK_THEME=Adwaita:dark

@@ -23,7 +23,8 @@ USER root
 # strips photo metadata, 'poppler-utils' turns PDF drawings into text or images, Pillow crops and scales photos.
 # 'time' measures how long a render takes.
 # NumPy and trimesh measure, repair, mirror and scale meshes, and pack STL files into 3MF projects.
-RUN dnf -y install f3d mesa-dri-drivers mesa-libEGL admesh perl-Image-ExifTool poppler-utils python3-pillow time \
+# Weak dependencies are skipped, as trimesh would otherwise pull in Blender, Fedora's old OpenSCAD and Graphviz.
+RUN dnf -y install --setopt=install_weak_deps=False f3d mesa-dri-drivers mesa-libEGL admesh perl-Image-ExifTool poppler-utils python3-pillow time \
       python3-numpy python3-trimesh \
     && dnf clean all
 

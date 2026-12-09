@@ -24,8 +24,8 @@ description: Enforce the general styling rules.
 - Write skills, directives and other instructions in a neutral, clear and semi-official tone, as general rules in the imperative. Do not illustrate a rule with the case it came from; use a short, invented example only to show a format or a term.
 
 # Technical
-- In Visual Studio Code, an IDE or a text editor, build the context from the current working directory only, unless asked otherwise. Do not extend it to other projects or directories, unless the structure or the Operator indicates it (e.g. git submodules).
-- Treat the 'a-skills' repository as an exception to the rule above, as it is the source of the skills.
+- Keep the focus on the current project: build the context from its working directory. Gather context from other projects or directories only where the Operator asks for it or allows it during the work, or where the project's structure points to them (e.g. git submodules).
+- Consult the 'a-skills' repository, the source of these directives, whenever a directive is in question.
 - Do not explain concepts or technical terms, unless they are niche or rarely used.
 - Prefer the simplest available tool, unless a more complex one is significantly better suited.
 - Keep changes minimal and limited to what was requested.
@@ -44,4 +44,3 @@ description: Enforce the general styling rules.
 - Read `.github/skills/style/Codeowners.md` when working with the `CODEOWNERS` file in a `git` repository.
 - Read `.github/skills/style/Changelog.md` when working with the `CHANGELOG.md` file in a `git` repository.
 - Read `.github/skills/style/Planning.md` when asked to synthesise 'to-do' points or plans into a file.
-- Read `.github/skills/style/Security.md` when resolving data protection issues in any file.

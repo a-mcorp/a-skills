@@ -14,3 +14,12 @@
 - Add the `:ro,z` labels to the `.github`, `AGENTS.md` and `CLAUDE.md` bind mounts.
 - Do not relabel the Wayland socket mount; allow its access through the `udica` policy instead.
 - Check for denials with `ausearch -m avc -ts recent`, then update the READMEs once confirmed working.
+
+## As an Operator, I want the same commands in every image
+- Replace the image-specific entrypoint commands with universal ones: `vsc`, `app` and `cli`.
+- Let the optional layers (hardware, LaTeX) build on either image.
+- Update the command tables in `README.md` and `Dockerfiles/README.md`.
+
+## As an Operator, I want images with other editors and agent harnesses (optional, long-term)
+- Consider images that replace Visual Studio Code with another editor or IDE (e.g. Google Antigravity), or that run another agent harness.
+- Keep the universal entrypoint commands and the optional layers, so that a new image is a variant of the existing ones.

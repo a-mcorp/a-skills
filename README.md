@@ -1,18 +1,20 @@
 <sup>This skills bundle has been generated using ['A-Skills'](https://github.com/a-mcorp/a-skills).</sup>
 
 # A-Skills
-**A-Skills** is an agent system, which doubles as an interface to the 'a-mcorp' repositories. It was designed to provide a sandboxed container allowing the user to either elevate their own skills or study LLMs in live production scenarios. The assistant enhances the user's own knowledge and skills, rather than replacing them.
+**A-Skills** is a set of agent skills for GitHub Copilot and Claude Code, packaged with sandboxed container images and open to modular extensions.
 
-<sup>I do strongly emphasise the last part</sup>
+It is a foundation to build on, not a ready-made collection: the skills set out general conventions, while the rules specific to a person, a team or a domain belong in an optional 'engram' - a drop-in module that each user, team or contributor keeps outside this repository.
 
-Its skills define how an assistant writes, names, comments and contributes, and its container images give that assistant a ready, sandboxed workspace. Together, they describe how my repositories are designed and how to contribute to them.
+It also doubles as an interface to the 'a-mcorp' repositories: load 'A-Skills', open one of them, and the assistant follows (almost) the same conventions as their Maintainer.
 
-If you ever wish to contribute to my *'emporium'*, simply load 'A-Skills', open a repository, and the assistant follows the (almost) same conventions as the projects' Maintainer.
+It is meant to elevate the user's own skills, or to study LLMs on real projects: the assistant enhances the user's knowledge, rather than replacing it. <sup>I do strongly emphasise the last part - it is a statistical model, not a magic box.</sup>
+
+Its skills define how an assistant writes, names, comments and contributes, and its container images give that assistant a ready, sandboxed workspace.
 
 ## Metadata
 <!-- - Author: {author-name}/{author-alias}. -->
 - Name: 'A-Skills'.
-- Purpose: An agent system and contribution interface for the 'a-mcorp' repositories - skills, container images and their configuration.
+- Purpose: A set of agent skills with sandboxed container images and their configuration, and a contribution interface for the 'a-mcorp' repositories.
 - Format: Agent Skills framework / Docker Container.
 - License:
   - This project's license: [GNU Affero General Public License v3.0](LICENSE), with additional terms (attribution, name) in [NOTICE](NOTICE); Copyright © 2026 Mateusz Adamczyk (M.A.)
@@ -30,8 +32,10 @@ If you ever wish to contribute to my *'emporium'*, simply load 'A-Skills', open 
 - Bundled skills:
   - 'style': answer length, spelling and text formatting, comments, references, contributing, `CHANGELOG.md` and `CODEOWNERS` conventions.
   - 'ops': naming notation, Terraform and Python conventions.
+  - 'security': secrets, workload isolation, vulnerability sweeps and pinned versions.
   - 'hardware': dimensions, bills of materials, 3D printing and photo conventions.
   - 'obsidian': Obsidian Markdown conventions.
+- An optional 'engram': a drop-in assistant module that belongs to you, with your own granular directives and overrides, used as an extension of the bundled skills. It is kept in a repository of its own and mounted into the container, per [Dockerfiles/README.md](Dockerfiles/README.md#operator).
 - Two container images: GitHub Copilot and Claude Code, each with Visual Studio Code, the desktop app and the CLI. These images will continuously receive dedicated image extensions, the first one being a **hardware** module.
 - Hardened container: runs with `--cap-drop=ALL` and `no-new-privileges`, with only the selected folders mounted.
   - `--userns=keep-id` maps the container's 'agent' user to the host user, so root inside the container is not root on the host.
@@ -121,6 +125,8 @@ The skills can be used in one of the following modes:
       -t docker.io/library/askillsagent Dockerfiles/
     ```
   - run the image using the `podman run` command from [Dockerfiles/README.md](Dockerfiles/README.md#podman).
+    - **the first start takes a while**: Visual Studio Code opens only after the entrypoint has installed the image's extensions (about 20 in the base images), one at a time, with the progress shown in the terminal running `podman run`. Later starts are quick, as the extensions stay in the `askillsagent-home` volume and only changes to the list are synced.
+    - the optional image layers (hardware, LaTeX) take noticeably longer to build than the base image, as they download extra tools and their dependencies, and the resulting images are considerably larger. Their first start also installs their own extensions. A start that seems stuck is usually still working - wait for it to finish.
   - share files with the agent by placing them in the host's `$HOME/askillsagent` directory, which is mounted as `/workspaces/main-workspace` inside the container.
 
 ### Repository structure
@@ -128,9 +134,11 @@ The skills can be used in one of the following modes:
 .
 ├── .github
 │   ├── skills
+│   │   ├── engrams            # Optional drop-in module, mounted (not part of the repository)
 │   │   ├── hardware           # Dimensions, bills of materials, 3D printing, photos
 │   │   ├── obsidian           # Obsidian Markdown conventions
 │   │   ├── ops                # Naming notation, Terraform, Python
+│   │   ├── security           # Secrets, workload isolation, vulnerabilities
 │   │   └── style              # General styling and contributing rules
 │   ├── CHANGELOG_TEMPLATE     # Template for CHANGELOG.md
 │   ├── CODEOWNERS_TEMPLATE    # Template for CODEOWNERS

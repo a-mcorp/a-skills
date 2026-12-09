@@ -48,9 +48,10 @@ In this simple way entire working directories can be easily exposed to the agent
 The `--tz=local` option passes the host's time zone into the container, so the times shown by the apps (e.g. timestamps and scheduled times) match the host's clock. Replace `local` with a zone name (e.g. `Europe/Warsaw`) to set another one.
 
 ## Operator
-The `A_SKILLS_OPERATOR` variable selects the 'engram' - your own custom assistant - loaded from `.github/skills/engrams`; left empty or unset, none is loaded. In order to set it, add this line to the `podman run` command above, before the image name:
+The `A_SKILLS_OPERATOR` variable selects the 'engram': an optional drop-in assistant module that belongs to the Operator - or to anyone using this repository - and holds their own granular directives and overrides, used as an extension of 'A-Skills'. A module is one file (`<name>.md`) or a folder (`<name>/core.md`, with optional extensions the core lists), loaded from `.github/skills/engrams`; left empty or unset, none is loaded. Keep the module in a repository of its own, outside 'A-Skills', and mount it into that folder, so the two repositories never share files. In order to set it, add these lines to the `podman run` command above, before the image name:
 
 ```Bash
+  -v "{host-path}/{engram-repository}:/workspaces/.github/skills/engrams" \
   -e A_SKILLS_OPERATOR={engram} \
 ```
 
