@@ -16,6 +16,34 @@ Template
 ### Security
 -->
 
+## [3.0.0] - 2026-12-23
+### Added
+- `security` skill: secrets, access and workload isolation, with a `Vulnerabilities` extension for security sweeps, pinned versions and base images.
+- `ops` skill, `Diagrams` extension: infrastructure diagrams drawn from the code in a consistent form.
+- `ops` skill: explicit inputs for scripts, functions, modules and actions, which fail fast when one is missing, with defaults declared at the entry point.
+- `ops` skill: pipeline runs identifiable by their display name and tags, and harmless by default.
+- `style` skill, `Contributing`: trunk-based and Gitflow branching strategies, release trains for repositories released together, and pipeline runs linked as proof of testing.
+- `style` skill, `Comment`: comments limited to what the code cannot show, a review of "Auto-generated:" comments, and the origin of copied code in the attribution header.
+- `hardware` skill, `Printing`: holes for screws and nuts sized from ISO standards, print tolerances, protection of internal components and ergonomics.
+- `Dockerfiles/Claude/latex.dockerfile`: an optional LaTeX image with Tectonic, `latexindent` and LaTeX Workshop; optional images stack through `BASE_IMAGE`.
+- `Dockerfiles`: Visual Studio Code settings and extension lists layered per image, with general editor, language and spelling settings, and telemetry turned off.
+- `Dockerfiles/Claude/hardware.dockerfile`: NumPy and trimesh for working with meshes, and the OpenSCAD extension.
+- `Dockerfiles`: `ps`, `file` and `jq` in both base images, and the host's time zone in the `podman run` command.
+- `DESIGN.md`: the reasons behind the images, their settings and the agent's access.
+
+### Changed
+- `style` skill: the `Security` extension moved into the new `security` skill.
+- `Dockerfiles`: the Visual Studio Code settings and extensions are applied on every start; changes made in the settings UI last until the next start, and extensions not on the list are removed.
+- The 'engram' redefined as an optional drop-in assistant module owned by the Operator, in `AGENTS.md`, `README.md` and `Dockerfiles/README.md`.
+- All skills: the Semantic and Technical sections kept only in each `SKILL.md`, longer extensions grouped by topic, and language- and editor-specific rules moved to their own extensions.
+- All skills: directives shortened and worded as neutral, general rules, with duplicates and project-specific examples removed.
+- `ops` skill, `Notation`: rewritten as short rules, which also cover files and generated artefacts, and pipeline and security tooling code.
+
+### Fixed
+- `Dockerfiles`: Firefox no longer crashes at startup or when clearing history on Wayland.
+- `Dockerfiles`: Firefox no longer shows Latin text as Greek letters, as both images install a serif font.
+- `Dockerfiles`: Firefox opens links as tabs in its running window, through a D-Bus session started by the entrypoint.
+
 ## [2.0.1] - 2026-11-22
 ### Fixed
 - `CHANGELOG.md`: the 2.0.0 entry condensed, as in its Pull Request.
