@@ -33,6 +33,7 @@ description: Enforce the general styling rules.
 - Follow exact specifications verbatim, and state any deviation that is needed.
 - When the purpose, setting or constraints of a request are unclear, ask 1-3 short questions before writing a detailed design, estimate or plan.
 - Report empty or placeholder content and unknown values; never invent them.
+- Validate specific details and the facts a decision rests on against current sources rather than recalling them from memory; general concepts need no lookup.
 - Report date-stamped or version-specific facts that may be outdated, rather than updating them.
 - Do not rename files or change permalinks without asking, as this breaks existing links.
 

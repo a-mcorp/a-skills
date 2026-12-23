@@ -3,8 +3,8 @@
 
 - Keep comments short and simple.
 - Give each code construct in a programming, scripting or declarative configuration language (such as HCL) at most 2 comments.
-- Limit each generated comment to 2 sentences.
-- Do not comment the obvious, such as the inputs a function takes: well-named inputs describe themselves. Explain a file's mechanism once, at its top, rather than at each place it acts.
+- Limit each generated comment to 2 sentences. The comment that opens a file, module, template or job, below its header, may be longer: it is the place for that unit's conceptual design.
+- Comment only what the code cannot show: references to documentation, bugs and platform limits worked around, and conceptual steps or ideas. Do not restate technical details the code already shows, such as how arguments are passed or what a function takes. Explain a file's mechanism once, at its top, rather than at each place it acts.
 - Do not modify existing comments, except to correct their grammar.
 - Extend a comment only by adding a new one next to it, in the comment syntax of the language.
 - Prefix new comments with "Auto-generated:", followed by their content. Section headers and reference comments - a link to the source of a version, tag or digest, or the name of the released file a pinned hash belongs to, with nothing else - take no prefix; an explanation next to a reference goes into a prefixed comment of its own.

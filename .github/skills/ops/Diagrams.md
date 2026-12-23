@@ -8,9 +8,9 @@
 - Give every diagram tables, in the order of its nodes, for what a diagram cannot show: the deployments, the SKUs and sizes, and the authentication and connectivity.
 
 ## Scope
-- Draw one diagram per repository. Resources of other repositories appear only where they connect to this repository's Resources, in one group per repository, marked as external, with the labels their own diagram gives them.
+- Draw one diagram per repository. Show the Resources of other repositories only where they connect to it, marked as external.
 - Draw the deployments in the order the pipelines run them, and leave out a deployment that has no code yet.
-- Draw the configuration that the pipelines' default values produce. Mark a module switched off by default as optional, with the value that switches it on in its group's label (`<module> · <INPUT> = <value>`). Other alternatives (SKUs, tiers, endpoint types, sizes) appear only in the tables.
+- Draw the configuration that the pipelines' default values produce. Mark what is off by default as optional, and list the alternatives in the tables.
 
 ## Syntax
 - Use Mermaid `graph LR`, in the subset that older renderers accept: the `graph` keyword instead of `flowchart`, no HTML in labels, no links to or from subgraphs, no long arrows.

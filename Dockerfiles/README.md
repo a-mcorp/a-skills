@@ -1,16 +1,17 @@
 # ToC
 - [ToC](#toc)
 - [Podman](#podman)
+  - [First Start](#first-start)
   - [Time Zone](#time-zone)
   - [Operator](#operator)
   - [Microphone](#microphone)
   - [Commands](#commands)
-    - [GitHub Copilot image](#github-copilot-image)
-    - [Claude Code image](#claude-code-image)
-  - [Hardware image](#hardware-image)
-  - [LaTeX image](#latex-image)
+    - [GitHub Copilot Image](#github-copilot-image)
+    - [Claude Code Image](#claude-code-image)
+  - [Hardware Image](#hardware-image)
+  - [LaTeX Image](#latex-image)
 - [Extensions](#extensions)
-  - [Layered settings](#layered-settings)
+  - [Layered Settings](#layered-settings)
 
 # Podman
 In order to start the container, first build the container using one of the Docker images under `Dockerfiles`.
@@ -44,6 +45,11 @@ In this simple way entire working directories can be easily exposed to the agent
 
 > **Known issue:** The `--security-opt label=disable` flag turns off SELinux labelling for the container, because the default labels block access to the Wayland socket and `/dev/dri`, which the window needs. The container stays isolated by namespaces, dropped capabilities and `--userns=keep-id`.
 
+## First Start
+On the first start, the entrypoint installs the image's extensions (about 20 in the base images) one at a time, with the progress shown in the terminal running `podman run`, and only then opens Visual Studio Code. The extensions stay in the `askillsagent-home` volume, so later starts only sync changes to the list.
+
+The optional layers (hardware, LaTeX) take noticeably longer to build than the base image, as they download extra tools and their dependencies, and the resulting images are considerably larger. Their first start also installs their own extensions.
+
 ## Time Zone
 The `--tz=local` option passes the host's time zone into the container, so the times shown by the apps (e.g. timestamps and scheduled times) match the host's clock. Replace `local` with a zone name (e.g. `Europe/Warsaw`) to set another one.
 
@@ -74,7 +80,7 @@ The Claude Code image enables voice dictation in tap mode by default, via [vsc-c
 ## Commands
 Each image starts one app as entrypoint (VSC by default), which may be overwritten by one of the entrypoint's options passed at the end of the `podman run` command (e.g. `copilot-cli` instead of `copilot-vsc`). The same entry options can be run in VSC's terminal inside a running container using the system paths and they are documented in the table below.
 
-### GitHub Copilot image
+### GitHub Copilot Image
 | Entrypoint | App | Direct command in the container |
 |---|---|---|
 | `copilot-vsc` (default) | Visual Studio Code | — |
@@ -83,7 +89,7 @@ Each image starts one app as entrypoint (VSC by default), which may be overwritt
 | `browser` | Firefox | `firefox` |
 | `terminal` | Bash login shell | `foot` |
 
-### Claude Code image
+### Claude Code Image
 | Entrypoint | App | Direct command in the container |
 |---|---|---|
 | `claude-vsc` (default) | Visual Studio Code | — |
@@ -100,7 +106,7 @@ The GitHub Copilot CLI (`copilot`), the GitHub Copilot App (`copilot-app`) and t
 
 > **Known issue:** the Claude Desktop App is the only exception in this image. It needs the `--no-sandbox`, `--no-zygote` and `--disable-gpu-sandbox` flags, because the container's `--cap-drop=ALL` and `no-new-privileges` options prevent the Chromium sandbox from starting. Without them, it fails with "Zygote process exited prematurely with exit code -1".
 
-## Hardware image
+## Hardware Image
 An optional layer on top of the Claude Code image, for hardware projects: OpenSCAD (the AppImage from its GitHub release, with the fast Manifold backend), F3D for viewing STL and 3MF files, `admesh` for checking them, `exiftool` for photo metadata, `poppler-utils` for PDF datasheets and drawings, Pillow for photos, `time`, and a PDF viewer in Visual Studio Code. Build the Claude Code image first, then:
 
 ```Bash
@@ -119,9 +125,9 @@ openscad -D 'part="back"' --viewall --autocenter --imgsize=1200,1200 -o back.png
 
 > **Note:** OpenSCAD runs from the command line only. The AppImage bundles Qt 6.2 with an X11 plugin and no Wayland one, so its window cannot open in this Wayland-only container; edit in OpenSCAD on the host, while the container renders, checks and previews.
 
-> **Note:** the extensions are synced with the image's list on every start; see [Layered settings](#layered-settings).
+> **Note:** the extensions are synced with the image's list on every start; see [Layered Settings](#layered-settings).
 
-## LaTeX image
+## LaTeX Image
 An optional layer for LaTeX documents: Tectonic (the static binary from its GitHub release), `latexindent` for formatting, and LaTeX Workshop in Visual Studio Code, set up to build with Tectonic and preview the PDF. Tectonic downloads only the TeX packages a document uses, on its first build, and keeps them in the `askillsagent-home` volume. Build the Claude Code image first, then:
 
 ```Bash
@@ -142,7 +148,7 @@ The Tectonic version is set by `TECTONIC_VERSION` and checked against `TECTONIC_
 # Extensions
 In order to adjust `vsc-settings.json` either have a look personally into the [SETTINGS.md](SETTINGS.md) file, where all up-to-date (more or less) settings for both Claude and Copilot are defined, or task the agent with updating it itself.
 
-## Layered settings
+## Layered Settings
 The Visual Studio Code settings follow the same layers as the images. `vsc-settings.json` holds the base settings of both images, and each optional layer adds its own file (`vsc-settings-hardware.json`, `vsc-settings-latex.json`), merged into the base settings with `jq` at build time. Keys in a layer's file override the same keys in the base, and objects are merged key by key.
 
 The merged file lives in `/etc/askillsagent/vsc-settings.json`, outside the `askillsagent-home` volume, which would otherwise hide it. The entrypoint copies it into the user's `settings.json` on every start of Visual Studio Code, so changes made in the settings UI last only until the next start; lasting changes belong in these files. All files are plain JSON, without comments, since `jq` cannot read them.

@@ -16,7 +16,7 @@ description: Enforce the security guidelines for secrets, confidential data, acc
 - Never add secrets to the codebase. Pass them through the platform's secret store (e.g. CI/CD secrets or variable groups, a key vault), mark them as secret there, and mark the variables and outputs that carry them as sensitive. Pass them to workloads as secrets referenced by name, never as plain environment values, which anyone with read access to the workload's configuration can see.
 - Never pass credentials to an image build through build arguments or environment variables, as both remain readable in the image's configuration and history. Pass them to the container at run time.
 - Prefer identity-based authentication over keys and passwords wherever a resource supports it.
-- Never give a workload exposed to the internet an identity or a credential shared with other workloads, as a vulnerability in its image or application would expose everything they can reach. Give it credentials of its own, each limited to the access it needs and none reaching confidential resources, or none at all.
+- Give a workload exposed to the internet its own least-privilege identity, or none, never one shared with other workloads.
 - Treat a workload as exposed whenever requests from the internet reach it, also through a proxy that only forwards them. Only a gateway that authenticates or filters the callers keeps it private.
 
 # Extensions

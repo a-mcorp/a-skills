@@ -10,11 +10,10 @@
 - The changes for each category should be items of a list.
 
 ## Versioning
-- Version numbers follow Semantic Versioning (MAJOR.MINOR.PATCH), decided by the effect on existing users - projects already built on it, copies made from a template, or anything that integrates with it.
-- MAJOR: something existing users rely on is removed, renamed or changed so that they must adapt (files, options, commands, interfaces), or the licence takes rights away. A `Removed` entry, or a `Changed` entry that breaks existing use, usually means a major version.
-- MINOR: something is added or changed without breaking existing use - new features or files, a template layout that only affects new copies, a licence that grants more freedom.
-- PATCH: fixes only - bugs, typos, broken links - with no new or changed behaviour.
-- The highest level among a release's changes decides its version.
+- Follow Semantic Versioning (MAJOR.MINOR.PATCH), judged by the effect on existing users; the highest level among a release's changes decides its version.
+- MAJOR: existing users must adapt, or the licence takes rights away.
+- MINOR: something is added or changed without breaking existing use, or the licence grants more freedom.
+- PATCH: fixes only, with no new or changed behaviour.
 - When `Unreleased` becomes a version, sort the entries within each category by weight, the most significant first; until then, new entries are appended.
 - 1.0.0 is the first release that works as intended; until then, changes stay under `Unreleased`.
 - When the level is unclear, propose a version with a one-line reason and ask the Operator.
@@ -30,10 +29,10 @@
 - The scope of project updates summarised in the file must reflect all commits in the current branch. Notify the Operator of any discrepancy.
 
 ## Templates
-- If the `CHANGELOG.md` file is missing and a template exists under the `.github/CHANGELOG_TEMPLATE` directory, then use it for creating the `CHANGELOG.md` file.
+- Choose the action by the files present:
+  - no `CHANGELOG.md`, but a template under `.github/CHANGELOG_TEMPLATE`: create the file from the template;
+  - neither: do not create the file; point this out to the Operator and ask how to proceed;
+  - both: update the file according to the template and the commits of the current branch;
+  - a file incompatible with the template or with these directives: notify the Operator of the conflict and ask how to proceed.
+- Where the template and these directives conflict, follow the template.
 - A new project created from a template repository keeps its own history only: when its `CHANGELOG.md` still holds the template's versions, replace it with the template under `.github/CHANGELOG_TEMPLATE`. The project's first release may name the template and its version it was created from.
-- If a `CHANGELOG.md` file already exists and the compliant template also exists, then update the `CHANGELOG.md` file according to the template and the scope of changes in the current branch's commits.
-- If neither the `CHANGELOG.md` file nor a template under the `.github/CHANGELOG_TEMPLATE` directory exists, then do not create the file automatically; point this out to the Operator and ask how to proceed.
-- The template may take precedence over directives in this skill, and should stay consistent with them. If conflicting directives are defined within the template, use the directives from the template.
-- If a `CHANGELOG.md` file exists and the template under the `.github/CHANGELOG_TEMPLATE` directory also exists, but is incompatible, then notify the Operator of the conflict and ask how to proceed.
-- If a `CHANGELOG.md` file incompatible with the directives exists, then notify the Operator of the conflict. Process compatible files by these directives.
