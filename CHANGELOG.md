@@ -24,9 +24,7 @@ Template
 - `ops` skill: pipeline runs identifiable by their display name and tags, and harmless by default.
 - `style` skill, `Contributing`: trunk-based and Gitflow branching strategies, release trains for repositories released together, and pipeline runs linked as proof of testing.
 - `style` skill, `Comment`: comments limited to what the code cannot show, a review of "Auto-generated:" comments, and the origin of copied code in the attribution header.
-- `style` skill: facts that a decision rests on validated against current sources.
 - `hardware` skill, `Printing`: holes for screws and nuts sized from ISO standards, print tolerances, protection of internal components and ergonomics.
-- `hardware` skill: previews rendered from the Operator's point of view; `Dimensions`: fragile parts and cross-checked readings.
 - `Dockerfiles/Claude/latex.dockerfile`: an optional LaTeX image with Tectonic, `latexindent` and LaTeX Workshop; optional images stack through `BASE_IMAGE`.
 - `Dockerfiles`: Visual Studio Code settings and extension lists layered per image, with general editor, language and spelling settings, and telemetry turned off.
 - `Dockerfiles/Claude/hardware.dockerfile`: NumPy and trimesh for working with meshes, and the OpenSCAD extension.
@@ -40,12 +38,6 @@ Template
 - All skills: the Semantic and Technical sections kept only in each `SKILL.md`, longer extensions grouped by topic, and language- and editor-specific rules moved to their own extensions.
 - All skills: directives shortened and worded as neutral, general rules, with duplicates and project-specific examples removed.
 - `ops` skill, `Notation`: rewritten as short rules, which also cover files and generated artefacts, and pipeline and security tooling code.
-- `style` skill: context from outside the current project gathered only where the Operator or the project's structure points to it.
-- `style` skill, `Contributing`: Pull Request titles follow the repository's own release pattern; Pull Requests into `develop` are not releases.
-- `style` skill, `Changelog`: entries prepared on the feature branch, with one rule for all long-lived branches; the version levels and template rules shortened.
-- `style` skill, `Cloud` and `Planning`: other providers' official abbreviation lists used where they exist; the structure of a plan left to the Operator.
-- `obsidian` skill: `Bases` allowed, and the special templates gathered into one rule.
-- `README.md`: shortened, with the first-start details moved to `Dockerfiles/README.md`.
 
 ### Fixed
 - `Dockerfiles`: Firefox no longer crashes at startup or when clearing history on Wayland.
